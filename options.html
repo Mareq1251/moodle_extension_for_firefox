@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #1e1e22;
+      color: #e4e4e7;
+      padding: 16px;
+      margin: 0;
+      font-size: 13px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 12px 0 6px;
+    }
+    textarea, select {
+      width: 100%;
+      box-sizing: border-box;
+      background: #2b2b31;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.secondary {
+      background: #3f3f46;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .hint {
+      color: #a1a1aa;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+    #status {
+      margin-left: 4px;
+      color: #4ade80;
+      font-weight: 600;
+    }
+    #testOutput {
+      margin-top: 12px;
+      display: none;
+      background: #141418;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .test-ok { color: #4ade80; }
+    .test-err { color: #f87171; }
+    .test-models { color: #a1a1aa; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <label for="apiKeys">Klucze Google AI Studio (jeden w każdej linii)</label>
+  <textarea id="apiKeys" rows="4" placeholder="Wklej tutaj klucz(e) API..."></textarea>
+
+  <label for="priorityMode">Priorytet modeli</label>
+  <select id="priorityMode">
+    <option value="quota">Duży limit (Gemini 3.5 / 3.1 Flash Lite — 500/dobę, bez Google Search)</option>
+    <option value="search">Wyszukiwarka Google najpierw (Gemini 2.5 Flash — 20/dobę z Search)</option>
+  </select>
+
+  <label for="lecturesText">Materiały z wykładów (opcjonalnie — nadpisuje plik wyklady.txt)</label>
+  <div class="row">
+    <input type="file" id="fileInput" accept=".txt,.md">
+    <button type="button" id="clearLectures" class="secondary">Wyczyść</button>
+  </div>
+  <textarea id="lecturesText" rows="8" placeholder="Wklej notatki albo wczytaj plik .txt powyżej..." style="margin-top:8px;"></textarea>
+  <div class="hint" id="charCount">0 znaków (puste = używa pliku wyklady.txt z folderu wtyczki)</div>
+
+  <div class="row" style="margin-top: 16px;">
+    <button type="button" id="saveBtn">Zapisz ustawienia</button>
+    <button type="button" id="testBtn" class="secondary">Testuj klucze</button>
+    <span id="status"></span>
+  </div>
+
+  <div id="testOutput"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
